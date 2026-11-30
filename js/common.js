@@ -168,7 +168,7 @@ function initZone(toolId){
 
   async function runConvert(){
     if (def.minFiles && files.length < def.minFiles){
-      zoneMsg('<div class="msg msg-err" role="alert">Tool ini memerlukan minimal ' + def.minFiles + ' file. Saat ini baru ' + files.length + ' file dipilih.</div>');
+      zoneMsg('<div class="msg msg-err" role="alert">Tool ini memerlukan minimal ' + def.minFiles + ' berkas. Saat ini baru ' + files.length + ' berkas dipilih.</div>');
       return;
     }
     const opts = def.collectOptions ? def.collectOptions() : {};
