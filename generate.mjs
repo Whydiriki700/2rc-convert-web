@@ -84,6 +84,11 @@ const footer = `<footer class="site">
         <p style="font-size:14px">WhatsApp 0815-5403-4879<br>2rcdigitalcreative@gmail.com<br>@2rc.digitalcreative</p>
       </div>
       <div>
+        <div class="eyebrow" style="margin-bottom:8px">Layanan 2RC</div>
+        <p style="font-size:14px;max-width:280px">Butuh hasil yang dikerjakan manusia? 2RC juga melayani edit video, perapian dokumen, dan desain.</p>
+        <p style="font-size:14px;margin-top:8px"><a href="https://whydiriki700.github.io/2rc-website/">Kunjungi situs utama 2RC Digital Creative</a></p>
+      </div>
+      <div>
         <div class="eyebrow" style="margin-bottom:8px">Semua Tool</div>
         <div class="foot-tools">${Object.keys(T).map(s => `<a href="${s}.html">${T[s].name}</a>`).join('')}</div>
       </div>
