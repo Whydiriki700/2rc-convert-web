@@ -61,7 +61,7 @@ const head = (title, desc) => `<!DOCTYPE html>
 
 const header = `<header class="site" id="siteHeader">
   <div class="wrap header-in">
-    <a class="logo-link" href="index.html" aria-label="2RC Digital Creative"><img src="assets/logo-2rc-header.jpg" alt="2RC Digital Creative"></a>
+    <a class="logo-link" href="index.html" aria-label="2RC Digital Creative"><img src="assets/logo-2rc-header.png" alt="2RC Digital Creative"></a>
     <nav class="main">
       <a href="index.html#semua-tool">Semua Tool</a>
       <a href="index.html#cara-kerja">Cara Kerja</a>
@@ -79,7 +79,7 @@ const footer = `<footer class="site">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img src="assets/logo-2rc-header.jpg" alt="2RC Digital Creative">
+        <img src="assets/logo-2rc-header.png" alt="2RC Digital Creative">
         <p style="font-size:14px;color:var(--ink-soft);max-width:300px">Elevating Brands. Digital First.</p>
         <p style="font-size:14px">WhatsApp 0815-5403-4879<br>2rcdigitalcreative@gmail.com<br>@2rc.digitalcreative</p>
       </div>
