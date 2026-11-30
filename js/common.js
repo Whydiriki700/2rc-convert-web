@@ -125,13 +125,13 @@ function initZone(toolId){
     html += '<div id="toolOptions"></div>';
     if (oversize.length){
       const f = oversize[0];
-      html += '<div class="msg msg-warn">File "' + f.name + '" berukuran ' + fmtSize(f.size) + ', melewati batas gratis 5 MB. Batas ini menjaga tool tetap cepat diproses di browser Anda.' +
+      html += '<div class="msg msg-warn">File "' + f.name + '" berukuran ' + fmtSize(f.size) + ', melewati batas gratis 5 MB. Batas ini menjaga tool tetap cepat diproses di peramban Anda.' +
         (def.compressHint ? '<br>Pilihan pertama: <a href="kompres-pdf.html">Kompres Dulu</a> berkas ini dengan tool Kompres PDF kami, tetap gratis, lalu kembali ke halaman ini.' : '') +
         '<br>Atau serahkan kepada tim 2RC untuk dikerjakan dan diperiksa satu per satu.</div>' +
-        '<div class="zone-actions">' + ctaButton('btn-big') + '<button type="button" class="btn-text" id="resetBtn">Ubah file lain</button></div>';
+        '<div class="zone-actions">' + ctaButton('btn-big') + '<button type="button" class="btn-text" id="resetBtn">Ubah berkas lain</button></div>';
     } else {
       html += '<div class="zone-actions"><button type="button" class="btn btn-brand btn-big" id="convertBtn">' + def.convertLabel + '</button>' +
-        '<button type="button" class="btn-text" id="resetBtn">Ganti file</button></div>';
+        '<button type="button" class="btn-text" id="resetBtn">Ganti berkas</button></div>';
     }
     html += '<div id="zoneMsg" aria-live="polite"></div>';
     render(html);
@@ -195,8 +195,8 @@ function initZone(toolId){
       '<div class="success-head"><span class="ok-circle">' + ICON_CHECK + '</span><div><h3 style="font-size:19px">Berhasil diubah</h3><div class="stage-label">' + r.filename + ' · ' + fmtSize(r.blob.size) + '</div></div></div>' +
       (r.note ? '<div class="msg msg-warn" style="margin-top:14px">' + r.note + '</div>' : '') +
       '<div class="zone-actions"><button type="button" class="btn btn-brand btn-big" id="dlBtn">Unduh Hasil · ' + (r.filename.split('.').pop() || '').toUpperCase() + ' · ' + fmtSize(r.blob.size) + '</button>' +
-      '<button type="button" class="btn-text" id="againBtn">Ubah file lain</button></div>' +
-      '<div class="small-note">File diproses di perangkat Anda sendiri dan tidak diunggah ke server. Hasil hanya tersimpan di halaman ini; memuat ulang halaman akan menghilangkannya.</div>' +
+      '<button type="button" class="btn-text" id="againBtn">Ubah berkas lain</button></div>' +
+      '<div class="small-note">Berkas diproses di perangkat Anda sendiri dan tidak diunggah ke server. Berkas Anda tidak tersimpan di mana pun. Setelah tab ini ditutup, berkas terhapus dari perangkat ini.</div>' +
       '<div class="moment-card"><h3>Memerlukan hasil yang rapi seperti aslinya?</h3>' +
       '<p>Versi gratis sesuai untuk berkas sederhana. Untuk berkas besar, banyak berkas, atau hasil yang harus rapi, serahkan kepada tim 2RC. Listing Convert File 2RC telah terjual 848+ kali di Shopee.</p>' + ctaButton('') + '</div>'
     );
