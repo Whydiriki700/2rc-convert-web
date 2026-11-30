@@ -61,12 +61,12 @@ function initZone(toolId){
   function showIdle(){
     result = null; cancelled = false;
     render(
-      '<div class="drop" id="drop" tabindex="0" role="button" aria-label="Pilih file">' +
+      '<div class="drop" id="drop" tabindex="0" role="button" aria-label="Pilih berkas">' +
         ICON_UPLOAD +
-        '<div class="big">Tarik file ke sini</div>' +
+        '<div class="big">Tarik berkas ke sini</div>' +
         '<div>atau</div>' +
-        '<button type="button" class="btn btn-brand" id="pickBtn">Pilih File</button>' +
-        '<div class="fmt">' + def.acceptLabel + ' · maks 5 MB untuk hasil gratis</div>' +
+        '<button type="button" class="btn btn-brand" id="pickBtn">Pilih Berkas</button>' +
+        '<div class="fmt">' + def.acceptLabel + ' · maksimum 5 MB untuk hasil gratis</div>' +
       '</div>' +
       '<input type="file" id="fileInput" hidden ' + (def.multiple ? 'multiple ' : '') + 'accept="' + def.acceptAttr + '">' +
       '<div id="zoneMsg" aria-live="polite"></div>'
@@ -77,8 +77,8 @@ function initZone(toolId){
     drop.addEventListener('click', ()=>input.click());
     drop.addEventListener('keydown', e=>{ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); } });
     let dragCount = 0;
-    drop.addEventListener('dragenter', e=>{ e.preventDefault(); dragCount++; drop.classList.add('drag'); drop.querySelector('.big').textContent = 'Lepaskan file di sini'; });
-    drop.addEventListener('dragleave', ()=>{ dragCount--; if (dragCount<=0){ dragCount=0; drop.classList.remove('drag'); drop.querySelector('.big').textContent = 'Tarik file ke sini'; } });
+    drop.addEventListener('dragenter', e=>{ e.preventDefault(); dragCount++; drop.classList.add('drag'); drop.querySelector('.big').textContent = 'Lepaskan berkas di sini'; });
+    drop.addEventListener('dragleave', ()=>{ dragCount--; if (dragCount<=0){ dragCount=0; drop.classList.remove('drag'); drop.querySelector('.big').textContent = 'Tarik berkas ke sini'; } });
     drop.addEventListener('dragover', e=>e.preventDefault());
     drop.addEventListener('drop', e=>{ e.preventDefault(); dragCount=0; handleFiles(e.dataTransfer.files); });
     input.addEventListener('change', ()=>{ handleFiles(input.files); input.value=''; });
@@ -94,8 +94,8 @@ function initZone(toolId){
     const valid = [];
     for (const f of incoming){
       const ext = extOf(f.name);
-      if (!def.exts.includes(ext)){ errors.push('File "' + f.name + '" berformat .' + (ext || '?') + '. Tool ini menerima ' + def.acceptLabel + '.'); continue; }
-      if (f.size === 0){ errors.push('File "' + f.name + '" kosong (0 byte).'); continue; }
+      if (!def.exts.includes(ext)){ errors.push('Berkas "' + f.name + '" berformat .' + (ext || '?') + '. Tool ini menerima ' + def.acceptLabel + '.'); continue; }
+      if (f.size === 0){ errors.push('Berkas "' + f.name + '" kosong (0 byte).'); continue; }
       valid.push(f);
     }
     if (!def.multiple) files = valid.slice(0, 1);
@@ -120,13 +120,13 @@ function initZone(toolId){
         (def.multiple ? '<button type="button" class="icon-btn" data-up="' + i + '" aria-label="Naikkan">↑</button><button type="button" class="icon-btn" data-down="' + i + '" aria-label="Turunkan">↓</button>' : '') +
         '<button type="button" class="icon-btn" data-del="' + i + '" aria-label="Hapus file">✕</button></div>';
     });
-    if (def.multiple) html += '<div class="small-note">Urutan file di daftar ini adalah urutan isi file hasil.</div><button type="button" class="btn-text" id="addMore">+ Tambah file</button><input type="file" id="fileInput2" hidden multiple accept="' + def.acceptAttr + '">';
+    if (def.multiple) html += '<div class="small-note">Urutan berkas di daftar ini adalah urutan isi berkas hasil.</div><button type="button" class="btn-text" id="addMore">+ Tambah berkas</button><input type="file" id="fileInput2" hidden multiple accept="' + def.acceptAttr + '">';
     if (errors.length) html += '<div class="msg msg-err" role="alert">' + errors.join('<br>') + '</div>';
     html += '<div id="toolOptions"></div>';
     if (oversize.length){
       const f = oversize[0];
       html += '<div class="msg msg-warn">File "' + f.name + '" berukuran ' + fmtSize(f.size) + ', melewati batas gratis 5 MB. Batas ini menjaga tool tetap cepat diproses di browser Anda.' +
-        (def.compressHint ? '<br>Anda dapat mengecilkan file terlebih dahulu dengan tool <a href="kompres-pdf.html">Kompres PDF</a> kami, tetap gratis, lalu kembali ke halaman ini.' : '') +
+        (def.compressHint ? '<br>Pilihan pertama: <a href="kompres-pdf.html">Kompres Dulu</a> berkas ini dengan tool Kompres PDF kami, tetap gratis, lalu kembali ke halaman ini.' : '') +
         '<br>Atau serahkan kepada tim 2RC untuk dikerjakan dan diperiksa satu per satu.</div>' +
         '<div class="zone-actions">' + ctaButton('btn-big') + '<button type="button" class="btn-text" id="resetBtn">Ubah file lain</button></div>';
     } else {
@@ -149,7 +149,7 @@ function initZone(toolId){
   /* ---------- Proses ---------- */
   function showProcessing(){
     render(
-      '<div class="filechip"><span class="fi">' + ICON_FILE + '</span><span class="fname">' + (files.length > 1 ? files.length + ' file dipilih' : files[0].name) + '</span><span class="sp"></span></div>' +
+      '<div class="filechip"><span class="fi">' + ICON_FILE + '</span><span class="fname">' + (files.length > 1 ? files.length + ' berkas dipilih' : files[0].name) + '</span><span class="sp"></span></div>' +
       '<div class="progress-rel"><div class="progress-bar progress-indet" id="pbar" role="progressbar"></div></div>' +
       '<div class="stage-label" id="stageLabel">Menyiapkan tool…</div>' +
       '<div class="small-note">Jangan tutup halaman ini selama proses berjalan.</div>' +
@@ -194,25 +194,25 @@ function initZone(toolId){
     render(
       '<div class="success-head"><span class="ok-circle">' + ICON_CHECK + '</span><div><h3 style="font-size:19px">Berhasil diubah</h3><div class="stage-label">' + r.filename + ' · ' + fmtSize(r.blob.size) + '</div></div></div>' +
       (r.note ? '<div class="msg msg-warn" style="margin-top:14px">' + r.note + '</div>' : '') +
-      '<div class="zone-actions"><button type="button" class="btn btn-brand btn-big" id="dlBtn">Unduh Hasil</button>' +
+      '<div class="zone-actions"><button type="button" class="btn btn-brand btn-big" id="dlBtn">Unduh Hasil · ' + (r.filename.split('.').pop() || '').toUpperCase() + ' · ' + fmtSize(r.blob.size) + '</button>' +
       '<button type="button" class="btn-text" id="againBtn">Ubah file lain</button></div>' +
       '<div class="small-note">File diproses di perangkat Anda sendiri dan tidak diunggah ke server. Hasil hanya tersimpan di halaman ini; memuat ulang halaman akan menghilangkannya.</div>' +
       '<div class="moment-card"><h3>Memerlukan hasil yang rapi seperti aslinya?</h3>' +
-      '<p>Versi gratis sesuai untuk file sederhana. Untuk file besar, banyak file, atau hasil yang harus rapi, serahkan kepada tim 2RC. Listing Convert File 2RC telah terjual 848+ kali di Shopee.</p>' + ctaButton('') + '</div>'
+      '<p>Versi gratis sesuai untuk berkas sederhana. Untuk berkas besar, banyak berkas, atau hasil yang harus rapi, serahkan kepada tim 2RC. Listing Convert File 2RC telah terjual 848+ kali di Shopee.</p>' + ctaButton('') + '</div>'
     );
-    document.getElementById('dlBtn').addEventListener('click', ()=>downloadBlob(r.blob, r.filename));
+    document.getElementById('dlBtn').addEventListener('click', ()=>{ downloadBlob(r.blob, r.filename); if (!document.getElementById('savedNote')){ const n = document.createElement('div'); n.id = 'savedNote'; n.className = 'small-note'; n.textContent = 'Tersimpan di folder Unduhan perangkat Anda.'; document.getElementById('dlBtn').closest('.zone-actions').after(n); } });
     document.getElementById('againBtn').addEventListener('click', ()=>{ files=[]; showIdle(); });
   }
 
   /* ---------- Gagal ---------- */
   function showError(err){
     const msg = (err && err.userMessage) ? err.userMessage :
-      'Maaf, file ini tidak dapat diubah. Kemungkinan file rusak atau terproteksi kata sandi.';
+      'Maaf, berkas ini tidak dapat diubah. Kemungkinan berkas rusak atau terproteksi kata sandi. Silakan coba buka berkas di perangkat lain, lalu simpan ulang.';
     render(
       '<div class="msg msg-err" role="alert" style="margin:0 0 6px">' + msg + '</div>' +
-      '<p style="font-size:14px;color:var(--ink-soft)">Apabila file tetap tidak dapat diproses di sini, tim 2RC dapat mengerjakannya secara manual untuk Anda.</p>' +
+      '<p style="font-size:14px;color:var(--ink-soft)">Apabila berkas tetap tidak dapat diproses di sini, tim 2RC dapat mengerjakannya secara manual untuk Anda.</p>' +
       '<div class="zone-actions"><button type="button" class="btn btn-brand" id="retryBtn">Coba Lagi</button>' +
-      '<button type="button" class="btn-text" id="resetBtn2">Pilih File Lain</button>' + ctaButton('') + '</div>'
+      '<button type="button" class="btn-text" id="resetBtn2">Pilih Berkas Lain</button>' + ctaButton('') + '</div>'
     );
     document.getElementById('retryBtn').addEventListener('click', runConvert);
     document.getElementById('resetBtn2').addEventListener('click', ()=>{ files=[]; showIdle(); });

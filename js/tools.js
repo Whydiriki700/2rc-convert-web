@@ -21,8 +21,8 @@ async function openPdf(file){
   try {
     return await window.pdfjsLib.getDocument({ data: buf }).promise;
   } catch (e){
-    if (e && e.name === 'PasswordException') throw userError('PDF ini dilindungi kata sandi, sehingga tidak dapat dibaca. Hapus kata sandi terlebih dahulu, atau serahkan kepada tim 2RC untuk dibantu.');
-    throw userError('File PDF ini tidak dapat dibaca. Kemungkinan file rusak atau tidak lengkap.');
+    if (e && e.name === 'PasswordException') throw userError('Berkas ini terkunci kata sandi dan tidak dapat dibuka oleh tool ini. Serahkan kepada tim 2RC melalui pita layanan di bawah halaman ini untuk dibantu.');
+    throw userError('Berkas PDF ini tidak dapat dibaca. Kemungkinan berkas rusak atau tidak lengkap.');
   }
 }
 /* Ekstrak teks per halaman: baris dibangun dari item teks berdasar koordinat. */
@@ -56,7 +56,7 @@ async function extractPages(file, ctx, label){
   }
   return { pages, totalChars, numPages: pdf.numPages };
 }
-const SCAN_MSG = 'PDF ini sepertinya hasil pindaian (scan), sehingga tidak ada teks yang dapat dibaca dan hasil konversi akan kosong. Tool ini hanya dapat mengubah PDF yang berisi teks. Untuk PDF hasil pindaian, serahkan kepada tim 2RC melalui tombol di bawah.';
+const SCAN_MSG = 'PDF ini sepertinya hasil pindaian, sehingga tidak ada teks yang dapat dibaca dan hasil konversi akan kosong. Tool ini hanya dapat mengubah PDF yang berisi teks. Untuk PDF hasil pindaian, serahkan kepada tim 2RC melalui tombol di bawah.';
 function xmlEsc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 async function buildDocx(pages){
@@ -153,7 +153,7 @@ window.TOOLS['word-ke-pdf'] = {
     const buf = await files[0].arrayBuffer();
     let html;
     try { html = (await window.mammoth.convertToHtml({ arrayBuffer: buf })).value; }
-    catch (e){ throw userError('Dokumen Word ini tidak dapat dibaca. Pastikan formatnya .docx dan file tidak rusak.'); }
+    catch (e){ throw userError('Dokumen Word ini tidak dapat dibaca. Pastikan formatnya .docx dan berkas tidak rusak.'); }
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const blocks = [];
     const walk = (node)=>{
@@ -197,7 +197,7 @@ window.TOOLS['excel-ke-pdf'] = {
     const buf = await files[0].arrayBuffer();
     let wb;
     try { wb = window.XLSX.read(buf, { type: 'array' }); }
-    catch (e){ throw userError('File Excel ini tidak dapat dibaca. Pastikan formatnya .xlsx atau .xls dan file tidak rusak.'); }
+    catch (e){ throw userError('Berkas Excel ini tidak dapat dibaca. Pastikan formatnya .xlsx atau .xls dan berkas tidak rusak.'); }
     const { jsPDF } = window.jspdf;
     let pdf = null;
     for (let si = 0; si < wb.SheetNames.length; si++){
@@ -235,7 +235,7 @@ window.TOOLS['excel-ke-pdf'] = {
         await ctx.tick();
       }
     }
-    if (!pdf) throw userError('Tidak ada data yang dapat dibaca dari file Excel ini.');
+    if (!pdf) throw userError('Tidak ada data yang dapat dibaca dari berkas Excel ini.');
     return { blob: pdf.output('blob'), filename: baseName(files[0].name) + '-hasil.pdf' };
   }
 };
@@ -246,10 +246,10 @@ window.TOOLS['ppt-ke-pdf'] = {
     ctx.progress(null, 'Membaca presentasi…');
     let zip;
     try { zip = await window.JSZip.loadAsync(await files[0].arrayBuffer()); }
-    catch (e){ throw userError('File PowerPoint ini tidak dapat dibaca. Pastikan formatnya .pptx dan file tidak rusak.'); }
+    catch (e){ throw userError('Berkas PowerPoint ini tidak dapat dibaca. Pastikan formatnya .pptx dan berkas tidak rusak.'); }
     const names = Object.keys(zip.files).filter(n=> /^ppt\/slides\/slide\d+\.xml$/.test(n))
       .sort((a, b)=> (+a.match(/(\d+)\.xml/)[1]) - (+b.match(/(\d+)\.xml/)[1]));
-    if (!names.length) throw userError('Tidak ada slide yang ditemukan di dalam file ini.');
+    if (!names.length) throw userError('Tidak ada slide yang ditemukan di dalam berkas ini.');
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape' });
     const decode = s=> s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'");
@@ -348,7 +348,7 @@ window.TOOLS['gabung-pdf'] = {
       if (ctx.isCancelled()) throw new Error('dibatalkan');
       let src;
       try { src = await PDFDocument.load(await files[i].arrayBuffer()); }
-      catch (e){ throw userError('File "' + files[i].name + '" tidak dapat dibaca. Kemungkinan file rusak atau terproteksi kata sandi.'); }
+      catch (e){ throw userError('Berkas "' + files[i].name + '" tidak dapat dibaca. Kemungkinan berkas rusak atau terproteksi kata sandi.'); }
       const pages = await out.copyPages(src, src.getPageIndices());
       pages.forEach(pg=> out.addPage(pg));
       ctx.progress(Math.round((i + 1) / files.length * 100), 'Menggabungkan file ' + (i + 1) + ' dari ' + files.length);
@@ -368,7 +368,7 @@ window.TOOLS['pisah-pdf'] = {
     const { PDFDocument } = window.PDFLib;
     let src;
     try { src = await PDFDocument.load(await files[0].arrayBuffer()); }
-    catch (e){ throw userError('File PDF ini tidak dapat dibaca. Kemungkinan file rusak atau terproteksi kata sandi.'); }
+    catch (e){ throw userError('Berkas PDF ini tidak dapat dibaca. Kemungkinan berkas rusak atau terproteksi kata sandi.'); }
     const count = src.getPageCount();
     const wanted = new Set();
     for (const part of opts.range.split(',')){
@@ -412,7 +412,7 @@ window.TOOLS['kompres-pdf'] = {
     }
     const blob = out.output('blob');
     const note = blob.size >= files[0].size
-      ? 'Hasil tidak lebih kecil dari file asli untuk file ini, karena isinya sudah padat. File hasil tetap dapat diunduh.'
+      ? 'Hasil tidak lebih kecil dari berkas asli untuk berkas ini, karena isinya sudah padat. Berkas hasil tetap dapat diunduh.'
       : 'Ukuran berhasil dikurangi dari ' + fmtSize(files[0].size) + ' menjadi ' + fmtSize(blob.size) + '.';
     return { blob, filename: baseName(files[0].name) + '-kompres.pdf', note };
   }
@@ -442,7 +442,7 @@ window.TOOLS['putar-pdf'] = {
     const { PDFDocument, degrees } = window.PDFLib;
     let src;
     try { src = await PDFDocument.load(await files[0].arrayBuffer()); }
-    catch (e){ throw userError('File PDF ini tidak dapat dibaca. Kemungkinan file rusak atau terproteksi kata sandi.'); }
+    catch (e){ throw userError('Berkas PDF ini tidak dapat dibaca. Kemungkinan berkas rusak atau terproteksi kata sandi.'); }
     const pages = src.getPages();
     pages.forEach((pg, i)=>{
       const cur = pg.getRotation().angle || 0;

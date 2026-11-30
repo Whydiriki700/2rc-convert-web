@@ -153,9 +153,10 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:34px 0 44px
   .foot-tools{columns:2}
   nav.main a:not(.btn){display:none}
   .drop{min-height:170px}
+  .drop .btn{min-height:52px;padding:14px 28px}
   .zone-actions .btn{width:100%}
 }
-@media (max-width:380px){
+@media (max-width:430px){
   .card p{display:none}
   .card .ic svg{width:24px;height:24px}
 }
